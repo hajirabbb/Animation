@@ -1,0 +1,733 @@
+
+<style>
+  :root { --accent: #534AB7; --accent-light: #EEEDFE; --accent-mid: #7F77DD; --success: #1D9E75; --success-light: #E1F5EE; --warn: #BA7517; --warn-light: #FAEEDA; --coral: #D85A30; --coral-light: #FAECE7; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); color: var(--color-text-primary); }
+
+  .lesson-wrap { max-width: 680px; padding: 0; }
+  .nav-tabs { display: flex; gap: 0; border-bottom: 0.5px solid var(--color-border-tertiary); margin-bottom: 1.5rem; overflow-x: auto; }
+  .nav-tab { padding: 10px 16px; font-size: 13px; font-weight: 500; border: none; background: none; cursor: pointer; color: var(--color-text-secondary); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+  .nav-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .nav-tab:hover:not(.active) { color: var(--color-text-primary); }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  h2 { font-size: 20px; font-weight: 500; margin-bottom: 0.75rem; color: var(--color-text-primary); }
+  h3 { font-size: 16px; font-weight: 500; margin: 1.25rem 0 0.5rem; color: var(--color-text-primary); }
+  h4 { font-size: 14px; font-weight: 500; margin: 1rem 0 0.4rem; color: var(--color-text-secondary); }
+  p { font-size: 14px; line-height: 1.7; color: var(--color-text-primary); margin-bottom: 0.75rem; }
+  ul, ol { padding-left: 1.25rem; font-size: 14px; line-height: 1.8; margin-bottom: 0.75rem; }
+  li { margin-bottom: 0.2rem; }
+
+  .info-box { background: var(--accent-light); border-left: 3px solid var(--accent-mid); border-radius: 0; padding: 12px 14px; margin: 1rem 0; font-size: 13px; line-height: 1.6; }
+  .success-box { background: var(--success-light); border-left: 3px solid var(--success); border-radius: 0; padding: 12px 14px; margin: 1rem 0; font-size: 13px; }
+  .warn-box { background: var(--warn-light); border-left: 3px solid var(--warn); border-radius: 0; padding: 12px 14px; margin: 1rem 0; font-size: 13px; }
+  .danger-box { background: var(--coral-light); border-left: 3px solid var(--coral); border-radius: 0; padding: 12px 14px; margin: 1rem 0; font-size: 13px; }
+
+  .analogy { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px 14px; margin: 1rem 0; font-size: 13px; font-style: italic; border: 0.5px solid var(--color-border-tertiary); }
+  .analogy::before { content: "Analogy: "; font-style: normal; font-weight: 500; color: var(--accent); }
+
+  .question { background: var(--accent-light); border-radius: var(--border-radius-md); padding: 12px 14px; margin: 1rem 0; font-size: 13px; }
+  .question::before { content: "Quick check: "; font-weight: 500; color: var(--accent); }
+
+  code { font-family: var(--font-mono); font-size: 12px; background: var(--color-background-secondary); padding: 2px 5px; border-radius: 4px; color: var(--accent); }
+  pre { font-family: var(--font-mono); font-size: 12px; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 14px; overflow-x: auto; line-height: 1.6; margin: 0.75rem 0; }
+  .prop-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 0.75rem 0; }
+  .prop-table th { text-align: left; padding: 8px 10px; background: var(--color-background-secondary); border-bottom: 0.5px solid var(--color-border-tertiary); font-weight: 500; font-size: 12px; color: var(--color-text-secondary); }
+  .prop-table td { padding: 8px 10px; border-bottom: 0.5px solid var(--color-border-tertiary); vertical-align: top; }
+  .prop-table tr:last-child td { border-bottom: none; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: var(--border-radius-md); }
+  .badge-purple { background: var(--accent-light); color: var(--accent); }
+  .badge-teal { background: var(--success-light); color: #0F6E56; }
+  .badge-coral { background: var(--coral-light); color: var(--coral); }
+
+  .demo-area { background: var(--color-background-secondary); border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); padding: 24px; margin: 1rem 0; display: flex; align-items: center; justify-content: center; min-height: 120px; gap: 20px; flex-wrap: wrap; }
+  .demo-label { font-size: 11px; color: var(--color-text-secondary); text-align: center; margin-top: 6px; }
+  .demo-col { display: flex; flex-direction: column; align-items: center; }
+
+  .live-btn { padding: 10px 24px; border-radius: var(--border-radius-md); background: var(--accent-light); border: 0.5px solid var(--accent-mid); color: var(--accent); font-size: 14px; cursor: pointer; font-family: var(--font-sans); font-weight: 500; transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease; }
+  .live-btn:hover { background: var(--accent-mid); color: white; transform: scale(1.05); }
+  .live-card { width: 120px; height: 80px; background: var(--color-background-primary); border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-tertiary); display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--color-text-secondary); cursor: pointer; transition: transform 0.4s ease, box-shadow 0.4s ease; }
+  .live-card:hover { transform: translateY(-8px); box-shadow: 0 12px 24px rgba(0,0,0,0.12); }
+  .live-img-box { width: 100px; height: 70px; background: var(--accent-light); border-radius: var(--border-radius-md); overflow: hidden; cursor: pointer; }
+  .live-img-inner { width: 100%; height: 100%; background: linear-gradient(135deg, var(--accent-light), var(--accent-mid)); transition: transform 0.5s ease; display: flex; align-items: center; justify-content: center; font-size: 22px; color: var(--accent); }
+  .live-img-box:hover .live-img-inner { transform: scale(1.15); }
+
+  .spinner { width: 36px; height: 36px; border: 3px solid var(--accent-light); border-top: 3px solid var(--accent); border-radius: 50%; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .bounce-ball { width: 30px; height: 30px; background: var(--coral); border-radius: 50%; animation: bounce 0.8s cubic-bezier(0.36,0.07,0.19,0.97) infinite alternate; }
+  @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-40px); } }
+
+  .fade-box { width: 80px; height: 50px; background: var(--accent-mid); border-radius: var(--border-radius-md); animation: fadePulse 2s ease-in-out infinite; display: flex; align-items: center; justify-content: center; color: white; font-size: 11px; }
+  @keyframes fadePulse { 0%,100% { opacity: 1; } 50% { opacity: 0.15; } }
+
+  .slide-box { width: 80px; height: 40px; background: var(--success); border-radius: var(--border-radius-md); animation: slideMove 2s ease-in-out infinite alternate; display: flex; align-items: center; justify-content: center; color: white; font-size: 11px; }
+  @keyframes slideMove { from { transform: translateX(-30px); } to { transform: translateX(30px); } }
+
+  .rotate-box { width: 40px; height: 40px; background: var(--warn-light); border: 2px solid var(--warn); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 18px; animation: rotateAnim 3s linear infinite; }
+  @keyframes rotateAnim { to { transform: rotate(360deg); } }
+
+  .timing-track { height: 8px; border-radius: 4px; background: var(--color-border-tertiary); margin: 6px 0 2px; position: relative; overflow: visible; }
+  .timing-ball { position: absolute; top: -4px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); transform: translateX(-8px); animation-duration: 3s; animation-iteration-count: infinite; animation-delay: 0s; left: 0; }
+  .ease-none { animation-name: tMove; animation-timing-function: linear; }
+  .ease-ease { animation-name: tMove; animation-timing-function: ease; }
+  .ease-in { animation-name: tMove; animation-timing-function: ease-in; }
+  .ease-out { animation-name: tMove; animation-timing-function: ease-out; }
+  .ease-inout { animation-name: tMove; animation-timing-function: ease-in-out; }
+  @keyframes tMove { 0% { left: 0%; } 100% { left: calc(100% - 0px); } }
+
+  .exercise-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 14px 16px; margin: 0.75rem 0; }
+  .exercise-num { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: white; font-size: 11px; font-weight: 500; text-align: center; line-height: 22px; margin-right: 8px; }
+  .toggle-btn { font-size: 12px; color: var(--accent); background: none; border: none; cursor: pointer; padding: 4px 0; margin-top: 8px; font-family: var(--font-sans); }
+  .hint-box { display: none; background: var(--accent-light); border-radius: var(--border-radius-md); padding: 10px; margin-top: 8px; font-size: 13px; }
+
+  .flashcard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 1rem 0; }
+  .flashcard { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 14px; cursor: pointer; min-height: 80px; display: flex; align-items: center; justify-content: center; text-align: center; }
+  .flashcard .front { font-size: 13px; font-weight: 500; color: var(--accent); }
+  .flashcard .back { font-size: 12px; color: var(--color-text-primary); display: none; line-height: 1.5; }
+  .flashcard.flipped .front { display: none; }
+  .flashcard.flipped .back { display: block; }
+
+  .mistake-item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .mistake-item:last-child { border-bottom: none; }
+  .x-icon { width: 20px; height: 20px; border-radius: 50%; background: var(--coral-light); color: var(--coral); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-icon { width: 20px; height: 20px; border-radius: 50%; background: var(--success-light); color: var(--success); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 1rem 0; }
+  .summary-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px; }
+  .summary-card h4 { margin: 0 0 8px; font-size: 13px; color: var(--accent); }
+  .summary-card ul { font-size: 12px; line-height: 1.7; padding-left: 1rem; }
+
+  .progress-bar { height: 3px; background: var(--color-border-tertiary); border-radius: 2px; margin-bottom: 1.5rem; }
+  .progress-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width 0.4s ease; }
+</style>
+
+<h2 class="sr-only">CSS Animations and Transitions — Complete Lesson</h2>
+
+<div class="lesson-wrap">
+  <div class="progress-bar"><div class="progress-fill" id="progress" style="width:14%"></div></div>
+  <nav class="nav-tabs" role="tablist">
+    <button class="nav-tab active" onclick="showSection('intro',this,14)" role="tab">Intro</button>
+    <button class="nav-tab" onclick="showSection('transitions',this,28)" role="tab">Transitions</button>
+    <button class="nav-tab" onclick="showSection('animations',this,42)" role="tab">Animations</button>
+    <button class="nav-tab" onclick="showSection('visual',this,57)" role="tab">Visuals</button>
+    <button class="nav-tab" onclick="showSection('practice',this,71)" role="tab">Practice</button>
+    <button class="nav-tab" onclick="showSection('mistakes',this,85)" role="tab">Mistakes</button>
+    <button class="nav-tab" onclick="showSection('summary',this,100)" role="tab">Summary</button>
+  </nav>
+
+  <!-- INTRO -->
+  <div class="section active" id="intro">
+    <h2>Welcome to CSS Animations & Transitions</h2>
+    <p>Imagine you're watching a door open. It doesn't just teleport from closed to open — it <em>moves</em> smoothly. That smooth movement is essentially what CSS transitions and animations do to elements on a webpage.</p>
+    <div class="analogy">Transitions are like a light switch with a dimmer — you flip it and it gradually brightens. Animations are like a movie scene — they play out a whole sequence you've scripted frame by frame.</div>
+
+    <h3>What are CSS Transitions?</h3>
+    <p>A <strong>transition</strong> moves an element from one style state to another — smoothly — when triggered by an event (like hovering). You define the start state and end state; CSS fills in the in-between.</p>
+
+    <h3>What are CSS Animations?</h3>
+    <p>An <strong>animation</strong> lets you define a full sequence of style changes that play automatically, loop, reverse, and more. You script every step using <code>@keyframes</code>.</p>
+
+    <h3>Why do they matter?</h3>
+    <ul>
+      <li>They give users visual feedback (e.g. a button depresses when clicked)</li>
+      <li>They guide attention (e.g. a notification badge pulses)</li>
+      <li>They create delight (e.g. a loading screen doesn't feel like waiting)</li>
+      <li>They communicate meaning (e.g. a form field shakes to signal an error)</li>
+    </ul>
+
+    <h3>Real-world uses</h3>
+    <table class="prop-table">
+      <thead><tr><th>Where you see it</th><th>What's happening</th></tr></thead>
+      <tbody>
+        <tr><td>Hover over a link</td><td>Transition: color or underline changes smoothly</td></tr>
+        <tr><td>Loading spinner</td><td>Animation: element rotates infinitely</td></tr>
+        <tr><td>Dropdown menu opens</td><td>Transition: height or opacity fades in</td></tr>
+        <tr><td>Progress bar fills</td><td>Transition: width grows over time</td></tr>
+        <tr><td>Notification badge</td><td>Animation: scales and pulses on loop</td></tr>
+        <tr><td>Page hero image</td><td>Animation: fades in or slides up on load</td></tr>
+      </tbody>
+    </table>
+
+    <div class="question">Before we continue — can you think of an animation you've seen on a website today? What was it doing?</div>
+
+    <div class="info-box">Throughout this lesson, each section builds on the last. We start with transitions (simpler, event-triggered), then move to animations (more powerful, self-running). Both use the same underlying idea: changing CSS properties over time.</div>
+  </div>
+
+  <!-- TRANSITIONS -->
+  <div class="section" id="transitions">
+    <h2>CSS Transitions</h2>
+    <p>A transition watches a CSS property and, when that property changes, it smoothly animates it from the old value to the new value over a specified duration.</p>
+    <div class="analogy">Think of it like a thermostat. When you change the target temperature, the room doesn't instantly jump to 22°C — it gradually warms up. The transition is that gradual warmup.</div>
+
+    <h3>How it works</h3>
+    <ol>
+      <li>An element has an initial style</li>
+      <li>Something triggers a change (usually <code>:hover</code>, <code>:focus</code>, or JS toggling a class)</li>
+      <li>CSS smoothly interpolates between the two states</li>
+    </ol>
+
+    <h3>All transition properties</h3>
+    <table class="prop-table">
+      <thead><tr><th>Property</th><th>What it controls</th><th>Example value</th></tr></thead>
+      <tbody>
+        <tr><td><code>transition-property</code></td><td>Which CSS property to animate</td><td><code>background-color</code></td></tr>
+        <tr><td><code>transition-duration</code></td><td>How long the transition takes</td><td><code>0.3s</code></td></tr>
+        <tr><td><code>transition-timing-function</code></td><td>Speed curve (ease in, ease out, etc.)</td><td><code>ease-in-out</code></td></tr>
+        <tr><td><code>transition-delay</code></td><td>Wait before starting</td><td><code>0.1s</code></td></tr>
+        <tr><td><code>transition</code></td><td>Shorthand for all four</td><td><code>all 0.3s ease 0.1s</code></td></tr>
+      </tbody>
+    </table>
+
+    <h3>The shorthand syntax</h3>
+    <pre>/* property  duration  timing-function  delay */
+transition: background-color 0.3s ease-in-out 0s;
+
+/* multiple transitions */
+transition: background-color 0.3s ease, transform 0.2s ease-out;</pre>
+
+    <h3>Live demos — hover each element</h3>
+    <div class="demo-area">
+      <div class="demo-col">
+        <button class="live-btn">Hover me</button>
+        <div class="demo-label">Button hover</div>
+      </div>
+      <div class="demo-col">
+        <div class="live-card">Hover me</div>
+        <div class="demo-label">Card lift</div>
+      </div>
+      <div class="demo-col">
+        <div class="live-img-box"><div class="live-img-inner">🖼</div></div>
+        <div class="demo-label">Image scale</div>
+      </div>
+    </div>
+
+    <h3>Example 1: Button with background and transform</h3>
+    <pre>/* CSS */
+.button {
+  background: #7F77DD;
+  color: white;
+  padding: 10px 24px;
+  border-radius: 8px;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.button:hover {
+  background: #534AB7;
+  transform: scale(1.05);
+}</pre>
+    <div class="success-box">Output: When you hover, the button darkens AND slightly grows. Both changes happen at the same time but with their own durations.</div>
+
+    <h3>Example 2: Card lift effect</h3>
+    <pre>/* CSS */
+.card {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}</pre>
+
+    <h3>Example 3: Transition all properties</h3>
+    <pre>/* Quick way to animate everything */
+.element {
+  transition: all 0.3s ease-in-out;
+}
+
+/* WARNING: 'all' can be expensive for performance.
+   Prefer naming specific properties. */</pre>
+    <div class="warn-box">Using <code>transition: all</code> will animate every changing property. This can cause unexpected animations on things like <code>height</code> or <code>display</code>. Be specific when you can.</div>
+
+    <h3>Example 4: Using transition-delay for staggered effects</h3>
+    <pre>.nav-item:nth-child(1) { transition: opacity 0.3s ease 0s; }
+.nav-item:nth-child(2) { transition: opacity 0.3s ease 0.1s; }
+.nav-item:nth-child(3) { transition: opacity 0.3s ease 0.2s; }</pre>
+    <div class="success-box">Output: Each nav item fades in with a slight 0.1s stagger — giving a cascading reveal effect.</div>
+
+    <div class="question">Can you explain in your own words the difference between <code>transition-duration</code> and <code>transition-delay</code>?</div>
+
+    <h3>What CAN be transitioned?</h3>
+    <p>Any property with a numeric or color mid-point — things like:</p>
+    <ul>
+      <li><code>opacity</code>, <code>color</code>, <code>background-color</code></li>
+      <li><code>width</code>, <code>height</code>, <code>margin</code>, <code>padding</code></li>
+      <li><code>transform</code> (translate, scale, rotate)</li>
+      <li><code>border-radius</code>, <code>font-size</code>, <code>letter-spacing</code></li>
+    </ul>
+    <div class="danger-box">You CANNOT transition: <code>display</code> (block↔none), <code>font-family</code>, or <code>background-image</code>. For display toggling, use <code>opacity</code> + <code>visibility</code> instead.</div>
+  </div>
+
+  <!-- ANIMATIONS -->
+  <div class="section" id="animations">
+    <h2>CSS Animations</h2>
+    <p>While transitions react to an event, animations run on their own. You define a full timeline of states using <code>@keyframes</code>, and the browser plays it out — automatically, on loop, in reverse, delayed, or paused.</p>
+    <div class="analogy">A transition is like a light switch with a dimmer. An animation is like a stage director's cue card — "at 0% of the scene, the actor stands here; at 50%, they walk left; at 100%, they bow." The director controls the entire performance.</div>
+
+    <h3>Transitions vs. Animations at a glance</h3>
+    <table class="prop-table">
+      <thead><tr><th>Feature</th><th>Transitions</th><th>Animations</th></tr></thead>
+      <tbody>
+        <tr><td>Trigger</td><td>Needs an event (hover, click, class)</td><td>Runs automatically</td></tr>
+        <tr><td>Keyframes</td><td>Only start and end</td><td>Unlimited keyframes</td></tr>
+        <tr><td>Looping</td><td>No</td><td>Yes, controllable</td></tr>
+        <tr><td>Complexity</td><td>Simple (A → B)</td><td>Complex (A → B → C → D)</td></tr>
+        <tr><td>Use for</td><td>Hover/focus states</td><td>Loaders, storytelling, onload</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Understanding @keyframes</h3>
+    <p>A keyframe rule defines <em>what</em> the element looks like at each stage of the animation. You name it, then reference that name.</p>
+    <pre>@keyframes myAnimation {
+  0%   { opacity: 0; transform: translateY(20px); }
+  50%  { opacity: 0.5; }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* You can also use 'from' and 'to' for simple cases */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}</pre>
+
+    <h3>All animation properties</h3>
+    <table class="prop-table">
+      <thead><tr><th>Property</th><th>What it controls</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><code>animation-name</code></td><td>Which @keyframes to use</td><td><code>spin</code></td></tr>
+        <tr><td><code>animation-duration</code></td><td>Length of one cycle</td><td><code>1s</code></td></tr>
+        <tr><td><code>animation-timing-function</code></td><td>Speed curve</td><td><code>ease-in-out</code></td></tr>
+        <tr><td><code>animation-delay</code></td><td>Wait before starting</td><td><code>0.5s</code></td></tr>
+        <tr><td><code>animation-iteration-count</code></td><td>How many times to run</td><td><code>infinite</code> or <code>3</code></td></tr>
+        <tr><td><code>animation-direction</code></td><td>Normal, reverse, alternate</td><td><code>alternate</code></td></tr>
+        <tr><td><code>animation-fill-mode</code></td><td>State before/after playing</td><td><code>both</code></td></tr>
+        <tr><td><code>animation-play-state</code></td><td>Running or paused</td><td><code>paused</code></td></tr>
+        <tr><td><code>animation</code></td><td>Shorthand for all</td><td><code>spin 1s linear infinite</code></td></tr>
+      </tbody>
+    </table>
+
+    <h3>The shorthand</h3>
+    <pre>/* name  duration  timing  delay  iterations  direction  fill-mode */
+animation: fadeIn  0.5s    ease    0.2s   1           normal     forwards;</pre>
+
+    <h3>animation-fill-mode explained</h3>
+    <table class="prop-table">
+      <thead><tr><th>Value</th><th>Behaviour</th></tr></thead>
+      <tbody>
+        <tr><td><code>none</code></td><td>Snaps back to original style after animation ends</td></tr>
+        <tr><td><code>forwards</code></td><td>Stays at the last keyframe state</td></tr>
+        <tr><td><code>backwards</code></td><td>Applies first keyframe style during delay</td></tr>
+        <tr><td><code>both</code></td><td>Combines forwards and backwards behaviour</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Live animation examples</h3>
+    <div class="demo-area">
+      <div class="demo-col"><div class="spinner"></div><div class="demo-label">Loading spinner</div></div>
+      <div class="demo-col"><div class="bounce-ball"></div><div class="demo-label">Bounce</div></div>
+      <div class="demo-col"><div class="fade-box">Fade</div><div class="demo-label">Fade pulse</div></div>
+      <div class="demo-col"><div style="overflow:hidden;width:120px"><div class="slide-box">Slide</div></div><div class="demo-label">Slide</div></div>
+      <div class="demo-col"><div class="rotate-box">★</div><div class="demo-label">Rotate</div></div>
+    </div>
+
+    <h3>Example: loading spinner</h3>
+    <pre>@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  width: 40px; height: 40px;
+  border: 4px solid #eee;
+  border-top-color: #534AB7;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}</pre>
+
+    <h3>Example: slide in on page load</h3>
+    <pre>@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-text {
+  animation: slideUp 0.6s ease-out both;
+}
+
+.hero-subtitle {
+  animation: slideUp 0.6s ease-out 0.2s both; /* delayed */
+}</pre>
+
+    <h3>Example: bouncing ball</h3>
+    <pre>@keyframes bounce {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-40px); }
+}
+
+.ball {
+  animation: bounce 0.8s cubic-bezier(0.36,0.07,0.19,0.97)
+             infinite alternate;
+}</pre>
+    <div class="info-box"><code>alternate</code> direction makes the animation ping-pong: it plays forward, then backward, creating a natural bounce without needing to define a return keyframe.</div>
+
+    <div class="question">What does <code>animation-fill-mode: forwards</code> do, and when would you use it?</div>
+  </div>
+
+  <!-- VISUAL -->
+  <div class="section" id="visual">
+    <h2>Visual explanations</h2>
+
+    <h3>The animation timeline</h3>
+    <pre>Duration: 2s
+[0%]──────[25%]──────[50%]──────[75%]──────[100%]
+  │           │           │           │          │
+opacity:0  opacity:.5  opacity:1  opacity:.5  opacity:0
+           ← defined by @keyframes at each stop →</pre>
+
+    <h3>Timing functions explained</h3>
+    <p>Each ball below starts at the left and reaches the right in exactly 3 seconds — but travels differently. Watch how each timing function moves:</p>
+    <div style="padding:1rem;background:var(--color-background-secondary);border-radius:var(--border-radius-md);margin:0.75rem 0;">
+      <div style="display:grid;gap:8px;">
+        <div><div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:2px;"><code>linear</code> — constant speed</div><div class="timing-track"><div class="timing-ball ease-none" style="background:#534AB7"></div></div></div>
+        <div><div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:2px;"><code>ease</code> — fast start, smooth end (default)</div><div class="timing-track"><div class="timing-ball ease-ease" style="background:#1D9E75"></div></div></div>
+        <div><div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:2px;"><code>ease-in</code> — slow start, fast end</div><div class="timing-track"><div class="timing-ball ease-in" style="background:#D85A30"></div></div></div>
+        <div><div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:2px;"><code>ease-out</code> — fast start, slow end</div><div class="timing-track"><div class="timing-ball ease-out" style="background:#BA7517"></div></div></div>
+        <div><div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:2px;"><code>ease-in-out</code> — slow start AND slow end</div><div class="timing-track"><div class="timing-ball ease-inout" style="background:#7F77DD"></div></div></div>
+      </div>
+    </div>
+
+    <h3>When to use which timing function</h3>
+    <table class="prop-table">
+      <thead><tr><th>Function</th><th>Best for</th></tr></thead>
+      <tbody>
+        <tr><td><code>linear</code></td><td>Spinners, infinite loops, progress bars</td></tr>
+        <tr><td><code>ease</code></td><td>General transitions — feels most natural</td></tr>
+        <tr><td><code>ease-in</code></td><td>Elements that exit the screen (accelerating away)</td></tr>
+        <tr><td><code>ease-out</code></td><td>Elements that enter the screen (decelerating in)</td></tr>
+        <tr><td><code>ease-in-out</code></td><td>Attention-grabbing effects, modal transitions</td></tr>
+        <tr><td><code>cubic-bezier()</code></td><td>Custom physics — bounces, springs, over-shoots</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Transition vs. animation: decision tree</h3>
+    <pre>Do you need it to run automatically (without user action)?
+  YES → Use an Animation (@keyframes)
+  NO  → Is the change triggered by hover/focus/class toggle?
+          YES → Use a Transition
+          NO  → Trigger a CSS class change with JS, then Transition</pre>
+
+    <h3>Custom cubic-bezier curves</h3>
+    <pre>/* Overshoot / spring effect */
+animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+/* Fast snap */
+animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+
+/* Use https://cubic-bezier.com to build custom curves visually */</pre>
+
+    <h3>GPU-accelerated properties (use these!)</h3>
+    <p>These run on the GPU and are the fastest to animate:</p>
+    <ul>
+      <li><code>transform</code> (translate, scale, rotate, skew)</li>
+      <li><code>opacity</code></li>
+    </ul>
+    <div class="warn-box">Avoid animating <code>width</code>, <code>height</code>, <code>top</code>, <code>left</code>, <code>margin</code>, or <code>padding</code> — these trigger layout recalculation ("reflow") and are expensive. Use <code>transform: translate()</code> instead of changing <code>top/left</code>.</div>
+  </div>
+
+  <!-- PRACTICE -->
+  <div class="section" id="practice">
+    <h2>Hands-on practice</h2>
+    <p>Try these in a code editor (CodePen, VS Code with Live Server). Reveal hints when you're stuck.</p>
+
+    <h3>Beginner exercises</h3>
+
+    <div class="exercise-card">
+      <div><span class="exercise-num">1</span><strong>Colour fade button</strong></div>
+      <p style="font-size:13px;margin-top:8px;">Create a button that transitions its background from blue to purple over 0.5s when hovered.</p>
+      <button class="toggle-btn" onclick="toggleHint(this)">Show hint</button>
+      <div class="hint-box">Use <code>transition: background-color 0.5s ease;</code> on the base style. Define <code>:hover { background-color: ... }</code>. Only the property you're changing needs to be set on <code>:hover</code>.</div>
+    </div>
+
+    <div class="exercise-card">
+      <div><span class="exercise-num">2</span><strong>Underline link animation</strong></div>
+      <p style="font-size:13px;margin-top:8px;">Make a nav link whose underline grows from 0 to 100% width on hover using a <code>::after</code> pseudo-element.</p>
+      <button class="toggle-btn" onclick="toggleHint(this)">Show hint</button>
+      <div class="hint-box">Set <code>::after { content:''; display:block; height:2px; width:0; transition: width 0.3s ease; }</code> and then on <code>a:hover::after { width: 100%; }</code></div>
+    </div>
+
+    <div class="exercise-card">
+      <div><span class="exercise-num">3</span><strong>Spin on hover</strong></div>
+      <p style="font-size:13px;margin-top:8px;">Make an icon rotate 360° over 0.5s when you hover over it.</p>
+      <button class="toggle-btn" onclick="toggleHint(this)">Show hint</button>
+      <div class="hint-box">Use <code>transition: transform 0.5s ease;</code> on the base. Then on <code>:hover { transform: rotate(360deg); }</code></div>
+    </div>
+
+    <div class="exercise-card">
+      <div><span class="exercise-num">4</span><strong>Fade-in on load</strong></div>
+      <p style="font-size:13px;margin-top:8px;">Make a heading appear by fading in from opacity 0 to 1 over 1 second when the page loads.</p>
+      <button class="toggle-btn" onclick="toggleHint(this)">Show hint</button>
+      <div class="hint-box"><code>@keyframes fadeIn { from{opacity:0} to{opacity:1} }</code> then <code>.heading { animation: fadeIn 1s ease both; }</code></div>
+    </div>
+
+    <div class="exercise-card">
+      <div><span class="exercise-num">5</span><strong>Loading dots</strong></div>
+      <p style="font-size:13px;margin-top:8px;">Create 3 dots that fade in and out with a staggered delay to form a loading indicator.</p>
+      <button class="toggle-btn" onclick="toggleHint(this)">Show hint</button>
+      <div class="hint-box">Use <code>@keyframes pulse</code> that animates opacity 1→0→1. Give the 2nd dot <code>animation-delay: 0.2s</code>, 3rd dot <code>0.4s</code>. Set <code>animation-iteration-count: infinite</code>.</div>
+    </div>
+
+    <h3>Intermediate exercises</h3>
+
+    <div class="exercise-card">
+      <div><span class="exercise-num">6</span><strong>Animated hamburger menu</strong></div>
+      <p style="font-size:13px;margin-top:8px;">Create a hamburger icon (3 bars) that animates into an × when a class <code>open</code> is toggled. The top/bottom bars rotate, the middle fades out.</p>
+      <button class="toggle-btn" onclick="toggleHint(this)">Show hint</button>
+      <div class="hint-box">Use 3 <code>&lt;span&gt;</code> inside a button. On <code>.open span:first-child { transform: rotate(45deg) translate(5px,5px); }</code>, middle: <code>opacity:0</code>, last: <code>rotate(-45deg)</code>. Add transitions to each span.</div>
+    </div>
+
+    <div class="exercise-card">
+      <div><span class="exercise-num">7</span><strong>Card flip</strong></div>
+      <p style="font-size:13px;margin-top:8px;">Build a card that flips over on hover to reveal a back face, using <code>perspective</code> and <code>rotateY</code>.</p>
+      <button class="toggle-btn" onclick="toggleHint(this)">Show hint</button>
+      <div class="hint-box">Wrap front and back in a container with <code>transform-style: preserve-3d</code>. Back face gets <code>transform: rotateY(180deg)</code> and <code>backface-visibility: hidden</code>. On hover: <code>.card { transform: rotateY(180deg); }</code></div>
+    </div>
+
+    <div class="exercise-card">
+      <div><span class="exercise-num">8</span><strong>Scroll reveal</strong></div>
+      <p style="font-size:13px;margin-top:8px;">Cards start invisible (<code>opacity:0; transform: translateY(40px)</code>). When a JS class <code>visible</code> is added (use IntersectionObserver), they animate in.</p>
+      <button class="toggle-btn" onclick="toggleHint(this)">Show hint</button>
+      <div class="hint-box">Add <code>transition: opacity 0.6s ease, transform 0.6s ease;</code> to the cards. The <code>.visible</code> class sets <code>opacity:1; transform:translateY(0)</code>. Use IntersectionObserver to add the class.</div>
+    </div>
+
+    <div class="exercise-card">
+      <div><span class="exercise-num">9</span><strong>Animated progress bar</strong></div>
+      <p style="font-size:13px;margin-top:8px;">Build a progress bar that animates from 0% to a target value using <code>@keyframes</code> and <code>animation-fill-mode: forwards</code>.</p>
+      <button class="toggle-btn" onclick="toggleHint(this)">Show hint</button>
+      <div class="hint-box"><code>@keyframes grow { from{width:0} to{width:75%} }</code> on the inner fill bar. Use <code>animation: grow 1.5s ease-out forwards;</code> so it stays at 75% after finishing.</div>
+    </div>
+
+    <div class="exercise-card">
+      <div><span class="exercise-num">10</span><strong>Typewriter effect</strong></div>
+      <p style="font-size:13px;margin-top:8px;">Make text appear letter by letter using <code>steps()</code> timing function and animating <code>width</code> + <code>overflow: hidden</code>.</p>
+      <button class="toggle-btn" onclick="toggleHint(this)">Show hint</button>
+      <div class="hint-box"><code>@keyframes type { from{width:0} to{width:100%} }</code>. Apply to a fixed-width container: <code>animation: type 3s steps(30,end) both; overflow:hidden; white-space:nowrap;</code>. Count the characters and match the steps number.</div>
+    </div>
+
+    <h3>Challenge projects</h3>
+    <div class="exercise-card">
+      <div><span class="exercise-num" style="background:var(--coral)">★</span><strong>Animated landing page hero</strong></div>
+      <p style="font-size:13px;margin-top:8px;">Build a hero section where: the background gradient shifts slowly (animation), the heading slides up on load (animation), nav links underline on hover (transition), and a CTA button scales + changes colour on hover (transition). Respect <code>prefers-reduced-motion</code>.</p>
+    </div>
+    <div class="exercise-card">
+      <div><span class="exercise-num" style="background:var(--coral)">★</span><strong>Custom loading screen</strong></div>
+      <p style="font-size:13px;margin-top:8px;">Create a full-screen loading animation using only CSS. Try: a morphing blob, a bouncing logo, or staggered text letters, then fade out the screen once a class is toggled.</p>
+    </div>
+  </div>
+
+  <!-- MISTAKES & BEST PRACTICES -->
+  <div class="section" id="mistakes">
+    <h2>Common mistakes & best practices</h2>
+
+    <h3>Common mistakes</h3>
+    <div style="margin:0.75rem 0">
+      <div class="mistake-item">
+        <div class="x-icon">✗</div>
+        <div style="font-size:13px;"><strong>Animating layout properties</strong> — using <code>left/top/width/height</code> instead of <code>transform</code>. Causes jank and reflows.<br><span style="color:var(--color-text-secondary)">Fix: use <code>transform: translate()</code> and <code>transform: scale()</code> instead.</span></div>
+      </div>
+      <div class="mistake-item">
+        <div class="x-icon">✗</div>
+        <div style="font-size:13px;"><strong>Forgetting transition on the base element</strong> — putting it only on <code>:hover</code> means the return transition is instant.<br><span style="color:var(--color-text-secondary)">Fix: always put <code>transition</code> on the base class, not the hover state.</span></div>
+      </div>
+      <div class="mistake-item">
+        <div class="x-icon">✗</div>
+        <div style="font-size:13px;"><strong>Using <code>transition: all</code> carelessly</strong> — can unintentionally animate things like <code>height: auto</code> (which can't be transitioned).<br><span style="color:var(--color-text-secondary)">Fix: name the specific properties you want to animate.</span></div>
+      </div>
+      <div class="mistake-item">
+        <div class="x-icon">✗</div>
+        <div style="font-size:13px;"><strong>No <code>animation-fill-mode</code></strong> — the element snaps back to its original style the moment the animation ends.<br><span style="color:var(--color-text-secondary)">Fix: add <code>animation-fill-mode: both</code> or <code>forwards</code> for elements that should stay put.</span></div>
+      </div>
+      <div class="mistake-item">
+        <div class="x-icon">✗</div>
+        <div style="font-size:13px;"><strong>Animating too many elements at once</strong> — e.g. 50 elements all spinning causes dropped frames.<br><span style="color:var(--color-text-secondary)">Fix: add <code>will-change: transform</code> to hint the GPU, use fewer simultaneous animations.</span></div>
+      </div>
+      <div class="mistake-item">
+        <div class="x-icon">✗</div>
+        <div style="font-size:13px;"><strong>Ignoring <code>prefers-reduced-motion</code></strong> — animations can cause nausea or headaches for users with vestibular disorders.<br><span style="color:var(--color-text-secondary)">Fix: wrap animations in a media query (see below).</span></div>
+      </div>
+    </div>
+
+    <h3>Debugging transitions</h3>
+    <ul>
+      <li>Open DevTools → select element → check <strong>Computed</strong> styles to see if transition is being applied</li>
+      <li>Use the <strong>Animations panel</strong> (Chrome DevTools → More tools → Animations) to pause, replay, scrub animations</li>
+      <li>If a transition isn't working, check: is the property transitionable? Is <code>transition</code> on the base element?</li>
+      <li>If an animation isn't running, check: is the <code>@keyframes</code> name spelled exactly right?</li>
+    </ul>
+
+    <h3>Best practices</h3>
+    <div class="success-box">
+      <strong>Keep animations under 300–500ms for UI feedback.</strong> Longer than that and the UI feels sluggish. For decorative / atmospheric animations, any duration is fine.
+    </div>
+
+    <h3>Performance: what triggers what</h3>
+    <table class="prop-table">
+      <thead><tr><th>Change type</th><th>Cost</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>Layout (Reflow)</td><td style="color:var(--coral)">Expensive</td><td><code>width</code>, <code>height</code>, <code>margin</code>, <code>top</code></td></tr>
+        <tr><td>Paint</td><td style="color:var(--warn)">Moderate</td><td><code>color</code>, <code>background</code>, <code>border</code></td></tr>
+        <tr><td>Composite</td><td style="color:var(--success)">Cheap (GPU)</td><td><code>transform</code>, <code>opacity</code></td></tr>
+      </tbody>
+    </table>
+
+    <h3>Accessibility: prefers-reduced-motion</h3>
+    <pre>/* Always include this for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}</pre>
+    <div class="info-box">Some users have vestibular disorders where motion on screen causes dizziness, nausea, or migraines. This media query respects their system preference to reduce motion. It's a one-liner and should be in every project.</div>
+
+    <h3>Transitions vs. animations: when to choose what</h3>
+    <table class="prop-table">
+      <thead><tr><th>Situation</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td>Button hover state</td><td><span class="badge badge-purple">Transition</span></td></tr>
+        <tr><td>Loading indicator</td><td><span class="badge badge-teal">Animation</span></td></tr>
+        <tr><td>Form field focus ring</td><td><span class="badge badge-purple">Transition</span></td></tr>
+        <tr><td>Hero text slide-in on load</td><td><span class="badge badge-teal">Animation</span></td></tr>
+        <tr><td>Dropdown menu open/close</td><td><span class="badge badge-purple">Transition</span></td></tr>
+        <tr><td>Pulsing notification badge</td><td><span class="badge badge-teal">Animation</span></td></tr>
+        <tr><td>Card hover lift</td><td><span class="badge badge-purple">Transition</span></td></tr>
+        <tr><td>Background colour shift (ambient)</td><td><span class="badge badge-teal">Animation</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="section" id="summary">
+    <h2>Summary, revision notes & flashcards</h2>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <h4>Transitions — key points</h4>
+        <ul>
+          <li>Animate between 2 states (A→B)</li>
+          <li>Need an event trigger</li>
+          <li>Put <code>transition</code> on the base element</li>
+          <li>4 sub-properties: property, duration, timing, delay</li>
+          <li>Cannot animate display: none</li>
+        </ul>
+      </div>
+      <div class="summary-card">
+        <h4>Animations — key points</h4>
+        <ul>
+          <li>Run automatically (no trigger needed)</li>
+          <li>Define with <code>@keyframes</code></li>
+          <li>Can loop, reverse, alternate</li>
+          <li>8 sub-properties</li>
+          <li>Use <code>fill-mode: both</code> to prevent snap-back</li>
+        </ul>
+      </div>
+      <div class="summary-card">
+        <h4>Performance rules</h4>
+        <ul>
+          <li>Animate <code>transform</code> + <code>opacity</code></li>
+          <li>Avoid animating layout properties</li>
+          <li>Use <code>will-change</code> sparingly</li>
+          <li>Keep UI feedback under 300ms</li>
+        </ul>
+      </div>
+      <div class="summary-card">
+        <h4>Accessibility</h4>
+        <ul>
+          <li>Always add <code>prefers-reduced-motion</code></li>
+          <li>Don't rely on animation to convey info</li>
+          <li>Ensure focus states are visible</li>
+          <li>Avoid flashing > 3 times/sec</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Flashcards — tap to flip</h3>
+    <p style="font-size:13px;color:var(--color-text-secondary);">Tap any card to reveal the answer.</p>
+    <div class="flashcard-grid">
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="front">What triggers a CSS transition?</div>
+        <div class="back">A state change — usually :hover, :focus, :active, or a class toggled by JavaScript.</div>
+      </div>
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="front">What does @keyframes define?</div>
+        <div class="back">The style at each step of a CSS animation — using percentages (0%, 50%, 100%) or from/to.</div>
+      </div>
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="front">Which two properties are GPU-accelerated?</div>
+        <div class="back">transform and opacity — they composite without triggering layout or paint recalculation.</div>
+      </div>
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="front">What does animation-fill-mode: forwards do?</div>
+        <div class="back">Keeps the element at the last keyframe state after the animation finishes, instead of snapping back.</div>
+      </div>
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="front">Transition shorthand order?</div>
+        <div class="back">property → duration → timing-function → delay<br>e.g. transition: color 0.3s ease 0s</div>
+      </div>
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="front">What does animation-direction: alternate do?</div>
+        <div class="back">Makes the animation play forward, then backward on each repeat — creating a smooth ping-pong effect.</div>
+      </div>
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="front">What media query respects reduced-motion preferences?</div>
+        <div class="back">@media (prefers-reduced-motion: reduce) — wrap all animations and transitions inside to disable them for users who need it.</div>
+      </div>
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="front">When should you use animation vs. transition?</div>
+        <div class="back">Transition: for state changes triggered by user interaction. Animation: for auto-running, looping, or multi-step sequences.</div>
+      </div>
+    </div>
+
+    <h3>One-line revision notes</h3>
+    <ul>
+      <li><strong>Transition</strong> = smooth change between two CSS states, event-triggered</li>
+      <li><strong>Animation</strong> = scripted sequence via @keyframes, runs automatically</li>
+      <li><strong>@keyframes</strong> = named timeline of CSS changes, referenced by animation-name</li>
+      <li><strong>transform + opacity</strong> = the only truly cheap properties to animate</li>
+      <li><strong>ease-out</strong> = best for things entering; <strong>ease-in</strong> = best for things leaving</li>
+      <li><strong>animation-fill-mode: both</strong> = apply start state during delay AND end state after finish</li>
+      <li><strong>prefers-reduced-motion</strong> = always include for accessible animations</li>
+    </ul>
+
+    <div class="info-box">You now have everything you need to start building beautiful, accessible, performant CSS animations. The best next step: open CodePen and try the beginner exercises. Build muscle memory by writing the code yourself.</div>
+
+    <div style="margin-top:1rem;text-align:center">
+      <button onclick="sendPrompt('I want to practice a CSS animation exercise from the lesson. Give me one with starting code and tell me what to build.')" style="padding:10px 20px;border-radius:var(--border-radius-md);background:var(--accent-light);border:0.5px solid var(--accent-mid);color:var(--accent);font-size:13px;cursor:pointer;font-family:var(--font-sans);font-weight:500;">Give me a live practice challenge ↗</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function showSection(id, tab, progress) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  tab.classList.add('active');
+  document.getElementById('progress').style.width = progress + '%';
+}
+
+function toggleHint(btn) {
+  const hint = btn.nextElementSibling;
+  if (hint.style.display === 'block') {
+    hint.style.display = 'none';
+    btn.textContent = 'Show hint';
+  } else {
+    hint.style.display = 'block';
+    btn.textContent = 'Hide hint';
+  }
+}
+</script>
